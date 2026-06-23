@@ -8,6 +8,7 @@ env/
 predictx.db
 vector_db/
 logs/
+model_cache/
 data/sample_logs.csv
 data/sample_incidents.csv
 

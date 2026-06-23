@@ -7,7 +7,8 @@ ENV PYTHONUNBUFFERED=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=on \
     PIP_DEFAULT_TIMEOUT=100 \
     HF_HOME=/app/model_cache \
-    SENTENCE_TRANSFORMERS_HOME=/app/model_cache
+    SENTENCE_TRANSFORMERS_HOME=/app/model_cache \
+    HF_HUB_OFFLINE=1
 
 WORKDIR /app
 
@@ -24,7 +25,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Pre-download the SentenceTransformer model (bake it into the image)
 # This allows the image to run completely offline (local, virtual, or cloud VPC)
 # and cuts the first-run start latency of RAG checks down to zero.
-RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('all-MiniLM-L6-v2')"
+RUN HF_HUB_OFFLINE=0 python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('all-MiniLM-L6-v2')"
 
 # Copy application code (excluding files ignored by .dockerignore)
 COPY . .
