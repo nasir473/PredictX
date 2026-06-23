@@ -1,0 +1,26 @@
+# Python virtual environments
+venv/
+.venv/
+env/
+ENV/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Databases & vector collections
+predictx.db
+vector_db/
+logs/
+data/sample_logs.csv
+data/sample_incidents.csv
+
+# Environment configurations
+.env
+
+# OS metadata
+.DS_Store
+.antigravityignore
+.system_generated/
+artifacts/

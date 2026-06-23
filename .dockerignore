@@ -1,0 +1,30 @@
+# Python environments
+venv/
+.venv/
+env/
+.env
+
+# Databases & vector collections
+predictx.db
+vector_db/
+logs/
+data/sample_logs.csv
+data/sample_incidents.csv
+
+# Git & OS metadata
+.git/
+.gitignore
+.dockerignore
+.DS_Store
+.antigravityignore
+.system_generated/
+artifacts/
+
+# Python cache & compiler files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.coverage
+htmlcov/
